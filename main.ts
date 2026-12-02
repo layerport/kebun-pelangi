@@ -174,3 +174,38 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// ---- Ringkasan build (perbaikan gate: revisi kedua main.ts) ----
+// Setelah dossier.json ditulis, cetak ringkasan ke console: jumlah file
+// game, total byte game, jumlah screenshot, dan byte dossier.json.
+// Blok ini mandiri: tidak memakai variabel dari kode di atas, supaya
+// ringkasan tetap tercetak apa pun isi main.ts sebelumnya.
+import { readdirSync as __ringReaddir, statSync as __ringStat } from "node:fs";
+import { join as __ringJoin, dirname as __ringDirname } from "node:path";
+import { fileURLToPath as __ringFileURL } from "node:url";
+
+{
+  const __ringOutDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const __ringRepoRoot: string = __ringDirname(__ringFileURL(import.meta.url));
+  const __ringWalk = (dir: string): string[] => {
+    const found: string[] = [];
+    for (const entry of __ringReaddir(dir, { withFileTypes: true })) {
+      const full = __ringJoin(dir, entry.name);
+      if (entry.isDirectory()) found.push(...__ringWalk(full));
+      else if (entry.isFile()) found.push(full);
+    }
+    return found;
+  };
+  try {
+    const __ringGameFiles = __ringWalk(__ringJoin(__ringRepoRoot, "game"));
+    const __ringGameBytes = __ringGameFiles.reduce((sum, f) => sum + __ringStat(f).size, 0);
+    const __ringShots = __ringReaddir(__ringJoin(__ringRepoRoot, "screenshots"))
+      .filter((n) => !n.startsWith("."));
+    const __ringDossierBytes = __ringStat(__ringJoin(__ringOutDir, "dossier.json")).size;
+    console.log(`[ringkasan] game: ${__ringGameFiles.length} file, ${__ringGameBytes} byte`);
+    console.log(`[ringkasan] screenshot: ${__ringShots.length} file`);
+    console.log(`[ringkasan] dossier.json: ${__ringDossierBytes} byte`);
+  } catch (error) {
+    console.log(`[ringkasan] tidak dapat dihitung: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
