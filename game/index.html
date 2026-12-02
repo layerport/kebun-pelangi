@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Pelangi — Gardening Game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🌈 <strong>Kebun Pelangi</strong> <span class="tag">gardening game</span></div>
+    <div class="stat" id="stat-day">Hari 1</div>
+    <div class="stat" id="stat-season">🌸 Musim Semi</div>
+    <div class="stat" id="stat-weather">☀️ Cerah</div>
+    <div class="stat coins" id="stat-coins">🪙 120 koin</div>
+    <button id="btn-sound" title="Suara (M)">🔊 Suara</button>
+    <button id="btn-help" title="Bantuan (H)">❓ Cara Main</button>
+  </header>
+
+  <main id="layout">
+    <section id="garden-wrap">
+      <canvas id="garden" width="760" height="600"></canvas>
+      <div id="toast"></div>
+      <div id="help" class="hidden">
+        <h2>🌱 Cara Main Kebun Pelangi</h2>
+        <p><b>1.</b> Pilih benih di rak benih (klik, atau tombol <b>1–6</b>).</p>
+        <p><b>2.</b> Klik petak kosong untuk menanam. Tanaman butuh air tiap hari.</p>
+        <p><b>3.</b> Pilih <b>💧 Siram</b> (tombol <b>W</b>) lalu klik tanaman — tanah basah tumbuh 1 langkah per hari, tanah kering tidak tumbuh.</p>
+        <p><b>4.</b> Saat tanaman matang (berkilau ✨), pilih <b>🧺 Panen</b> (tombol <b>E</b>) dan klik untuk memanen.</p>
+        <p><b>5.</b> Jual panen di pasar (tombol <b>Jual Panen</b>) untuk koin, beli benih baru di toko.</p>
+        <p><b>6.</b> Klik <b>🌙 Akhiri Hari</b> (tombol <b>Spasi</b>) untuk tidur dan masuk hari berikutnya. Musim berganti tiap 7 hari — tanam tanaman yang disukai musim itu, harganya naik 50%!</p>
+        <p>Gerakkan kursor dengan mouse, atau pakai <b>← → ↑ ↓</b> lalu <b>Enter</b>. Tekan <b>R</b> untuk kebun baru.</p>
+        <button id="btn-close-help">Mulai Berkebun!</button>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="panel-calendar">
+        <h2>📅 Kalender Musim</h2>
+        <div id="season-row"></div>
+        <div id="calendar-grid"></div>
+        <div id="season-tip"></div>
+      </section>
+
+      <section class="panel" id="panel-tools">
+        <h2>🧰 Alat</h2>
+        <div id="tool-row">
+          <button class="tool" data-tool="seed" title="Tanam benih (1-6)">🌱 Tanam</button>
+          <button class="tool active" data-tool="water" title="Siram tanaman (W)">💧 Siram</button>
+          <button class="tool" data-tool="harvest" title="Panen (E)">🧺 Panen</button>
+        </div>
+        <div id="hand-line">✋ Di tangan: <b id="hand-tool">💧 Kaleng Siram</b></div>
+      </section>
+
+      <section class="panel" id="panel-seeds">
+        <h2>🌰 Rak Benih</h2>
+        <div id="seed-list"></div>
+      </section>
+
+      <section class="panel" id="panel-harvest">
+        <h2>🧺 Panen &amp; Pasar</h2>
+        <div id="harvest-list"></div>
+        <div id="harvest-total"></div>
+        <button id="btn-sell">💰 Jual Semua Panen</button>
+      </section>
+
+      <section class="panel" id="panel-shop">
+        <h2>🏪 Toko Benih</h2>
+        <div id="shop-list"></div>
+      </section>
+
+      <button id="btn-endday">🌙 Akhiri Hari (Spasi)</button>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="status-text">Selamat datang di Kebun Pelangi! Pilih benih, tanam, siram, panen.</span>
+    <span id="status-goal">🎯 Target: panen 12 tanaman sebelum Musim Dingin tiba!</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
